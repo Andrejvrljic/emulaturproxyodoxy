@@ -47,14 +47,14 @@ function put(X,Y,s,rot,al){x.save();x.globalAlpha=al;x.translate(X,Y);x.rotate(r
 function num(v){return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
 function dist(t,a){let v=F.km(t),s,u;if(v>=1){s=v.toFixed(1).replace('.',',');u='Mio. km'}else{s=num(Math.round(v*1e6/100)*100);u='km'}x.save();x.globalAlpha=a;font(x,112,800,'semi-condensed');x.fontStretch='semi-condensed';const w=x.measureText(s).width;txt(s,70,300,112,800,PAPER,'left','semi-condensed');txt(u,70+w+16,300,46,700,PAPER,'left','normal',.85);txt('bis zur Mitte',72,348,34,600,PAPER,'left','normal',.7);x.restore()}
 function label(s,a){if(a>0)txt(s,1010,296,44,700,YEL,'right','normal',a)}
-function bhDraw(o){const u=(n,...a)=>gl['uniform'+a.length+'f'](U(n),...a);u('R',GW,GH);for(const k of['T','mode','D','el','roll','foc','cy','edge','band','blue','bright'])u(k,o[k]??0);u('shift',o.sx||0,o.sy||0);gl.drawArrays(gl.TRIANGLES,0,3);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(gc,0,0,WW,HH)}
+function bhDraw(o){const u=(n,...a)=>gl['uniform'+a.length+'f'](U(n),...a);u('R',GW,GH);for(const k of['T','mode','D','el','roll','foc','cy','edge','band','blue','bright'])u(k,o[k]??0);u('shift',o.sx||0,o.sy||0);gl.drawArrays(gl.TRIANGLES,0,3);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(gc,0,0,WW,HH);{const g=x.createLinearGradient(0,0,0,480);const k=1;g.addColorStop(0,`rgba(4,2,10,${.80*k})`);g.addColorStop(.62,`rgba(4,2,10,${.55*k})`);g.addColorStop(1,'rgba(4,2,10,0)');x.fillStyle=g;x.fillRect(0,0,WW,480)}}
 function frame(t,solo){
  x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.fillStyle='#000';x.fillRect(0,0,WW,HH);
  const out=t>=C.c-.12&&t<C.d-.12,ins=t>=C.cross;const T0=t+20;
  if(t<C.c-.12){bhDraw({T:T0,mode:0,D:F.D(t),el:.17+.012*t,roll:-.24+.018*t,foc:1.0,cy:.40});
   // suns streaming in
   const sa=ss(C.b-.1,C.b+.3,t)*(1-ss(C.bEnd,C.bEnd+.25,t));if(sa>0){x.save();x.globalCompositeOperation='lighter';for(let i=0;i<260;i++){const sp=.55+.5*rnd(i),q=((t-C.b)*sp+rnd(i+9)+1)%1,r=mix(1000,60,Math.pow(q,1.5)),an=rnd(i+3)*TAU+q*q*4.2;const X=540+Math.cos(an)*r,Y=768+Math.sin(an)*r*.62,s=(3+9*rnd(i+5))*(1-.6*q);x.globalAlpha=sa*Math.min(1,q*5)*(1-ss(.85,1,q));const g=x.createRadialGradient(X,Y,0,X,Y,s*2.6);g.addColorStop(0,'#fffbe0');g.addColorStop(.35,'#ffc93a');g.addColorStop(1,'rgba(255,120,0,0)');x.fillStyle=g;x.fillRect(X-s*3,Y-s*3,s*6,s*6)}x.restore();
-   const n=Math.round(4e6*Math.pow(ss(C.b,C.mio+.25,t),2.4));x.save();x.translate(540,480);txt(num(Math.max(1,n)),0,0,176,800,PAPER,'center','semi-condensed',sa);txt('Sonnen',0,66,58,700,YEL,'center','normal',sa);x.restore()}
+   const n=Math.round(4e6*Math.pow(ss(C.b,C.mio+.25,t),2.4));x.save();x.translate(560,640);txt(num(Math.max(1,n)),0,0,160,800,PAPER,'center','semi-condensed',sa);txt('Sonnen',0,66,58,700,YEL,'center','normal',sa);x.restore()}
   astro(t,.75,'#000',0,1);const k=t/(C.c);put(540+40*Math.sin(t*.7),1055-20*k+14*Math.sin(t*1.6),mix(1.12,.86,k),-.32+.16*t,1);
  }else if(out){const q=t-C.c;bhDraw({T:T0,mode:0,D:14,el:.09,roll:.10,foc:1.0,cy:.43,sx:0});
   const path=w=>{const e=1-Math.exp(-w*.95);return[mix(905,690,e),mix(560,792,e),mix(.60,.27,e)]};const sl=ss(C.c,C.stop,t);const [X,Y,s]=path(Math.max(0,q)*1.0);const rd=ss(C.red-.35,C.red+.5,t),fade=1-.42*ss(C.stop,C.cEnd+.3,t);
@@ -83,7 +83,7 @@ function frame(t,solo){
  }
  // horizon crossing: thin grid ring sweeps past
  const h=(t-C.cross+.55)/1.1;if(h>0&&h<1){const e=Math.pow(h,2.6);x.save();for(let k=0;k<3;k++){const r=mix(150,1500,e)*(1-k*.05);x.strokeStyle=`rgba(255,212,59,${(.95-.28*k)*(1-ss(.8,1,h))})`;x.lineWidth=(3+16*e)/(1+k);x.beginPath();x.arc(540,800,r,0,TAU);x.stroke()}x.restore();txt('Ereignishorizont',540,Math.max(420,800-mix(150,1500,e)-26),mix(34,72,cl01(e*2)),800,YEL,'center','normal',h<.72?1:1-ss(.72,.9,h))}
- {const g=x.createLinearGradient(0,0,0,480);const k=1-ss(C.self,C.self+.3,t)*0;g.addColorStop(0,`rgba(4,2,10,${.80*k})`);g.addColorStop(.62,`rgba(4,2,10,${.55*k})`);g.addColorStop(1,'rgba(4,2,10,0)');x.fillStyle=g;x.fillRect(0,0,WW,480)}
+ 
  if(solo!=='loop'){const lp=solo?0:ss(C.end-.42,C.end-.28,t);dist(lp>=.5?0:t,lp>=.5?ss(.5,1,lp):1-ss(0,.5,lp));}
  label('Sagittarius A*',ss(C.b,C.b+.25,t)*(1-ss(C.c-.3,C.c-.1,t)));label('von außen',out?ss(C.c-.05,C.c+.2,t):0);label('was du erlebst',ss(C.d,C.d+.25,t)*(1-ss(C.e-.2,C.e+.1,t)));
  if(!solo)captions(t);
