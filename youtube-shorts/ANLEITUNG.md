@@ -1,7 +1,18 @@
 # Anleitung für den täglichen Short
 
 Ziel: jeden Tag ein eigenständiger, sauberer Wissens-Short auf Deutsch (25 bis 32 Sekunden, 1080x1920, 30 fps).
-Das Video für den Folgetag wird am Vortag gebaut, damit genug Zeit zum Hochladen bleibt.
+Das Video für den Folgetag wird am Vortag gebaut und bei Buffer auf 14 Uhr eingeplant.
+
+## Was gut läuft
+
+Die Zuschauer des Kanals sind eher jung. Am besten liefen bisher Weltraum, Gefahr und Duelle. Deshalb:
+
+- **Der Zuschauer ist mittendrin.** „Du fällst …“, „Du stehst …“, nicht „Wusstest du, dass …“.
+- **Die erste Sekunde entscheidet.** Sofort das stärkste Bild und ein Satz mit höchstens 8 Wörtern. Kein Vorspann, keine Begrüßung.
+- **Es steigert sich.** Alle 3 bis 4 Sekunden ein neues Bild, das Krasseste kommt zum Schluss. Eine Uhr, ein Tiefenmesser oder ein Zähler hält die Spannung.
+- **Eine Frage bleibt offen** bis kurz vor Ende, danach geht es nahtlos in den Anfang über.
+- **Titel:** höchstens 60 Zeichen, eine Situation und eine offene Frage, ein Emoji. Er darf nur versprechen, was das Video zeigt.
+- **Nicht eklig, nicht zum Nachmachen.** Kein Blut, keine gefährlichen Mutproben.
 
 ## Themenplan (Datum = Veröffentlichung um 14 Uhr)
 
@@ -9,25 +20,27 @@ Das Video für den Folgetag wird am Vortag gebaut, damit genug Zeit zum Hochlade
 |---|---|
 | 31.12. | Plötzlich ist der Mond weg |
 | 01.01. | Du fällst durch ein Loch quer durch die Erde |
-| 02.01. | Die Erde hört auf, sich zu drehen |
-| 03.01. | Wie groß das Universum ist (Zoom vom Sandkorn nach außen) |
-| 04.01. | Was in deinem Körper in 60 Sekunden passiert |
-| 05.01. | Ein Tag auf der Venus |
-| 06.01. | Der Megalodon neben heutigen Tieren |
-| 07.01. | Was ein Blitz mit der Luft macht |
-| 08.01. | Der Tag, an dem der Asteroid die Dinosaurier traf |
-| 09.01. | Warum du nachts plötzlich zuckst |
-| 10.01. | Die Sonne geht aus |
-| 11.01. | Der tiefste Ort, an dem je ein Mensch gebohrt hat |
-| 12.01. | Wie ein Tintenfisch denkt |
-| 13.01. | Auf dem Jupiter gibt es keinen Boden |
-| 14.01. | Was in einem Vulkan passiert, bevor er ausbricht |
+| 02.01. | Die Erde bleibt plötzlich stehen |
+| 03.01. | Ein Megalodon schwimmt neben dir |
+| 04.01. | Du fällst in den Jupiter |
+| 05.01. | Du siehst den Asteroiden der Dinosaurier kommen |
+| 06.01. | Du stehst auf der Venus. Wie lange hältst du durch? |
+| 07.01. | Was ist schneller? Sportwagen, Kampfjet, Rakete, Licht |
+| 08.01. | Die Sonne geht aus |
+| 09.01. | Kannst du einem T-Rex davonlaufen? |
+| 10.01. | Du schwebst ohne Anzug im All |
+| 11.01. | Ein Teelöffel Neutronenstern fällt auf die Erde |
+| 12.01. | Die höchste Welle, die je gemessen wurde |
+| 13.01. | Du fällst in das tiefste Bohrloch der Welt |
+| 14.01. | Ein Supervulkan bricht aus |
 | 15.01. | Das Tier, das fast alles überlebt (Bärtierchen) |
-| 16.01. | Wie schnell du gerade durchs All fliegst |
-| 17.01. | Was unter dem Eis der Antarktis liegt |
-| 18.01. | Ein Neutronenstern auf einem Teelöffel |
-| 19.01. | Wie Bäume miteinander verbunden sind (Streit in der Forschung nennen) |
+| 16.01. | Alle Menschen springen gleichzeitig |
+| 17.01. | Du steckst im Treibsand. Filme zeigen es falsch |
+| 18.01. | Die Erde neben dem größten bekannten Stern |
+| 19.01. | Ein Blitz schlägt direkt neben dir ein |
 | 20.01. | Das Letzte, was im Universum passiert |
+
+Läuft eine Art von Video deutlich besser als die anderen, darf ein späteres Thema durch ein ähnliches ersetzt werden. Kein Thema doppelt.
 
 ## Ablauf
 
@@ -38,6 +51,7 @@ Das Video für den Folgetag wird am Vortag gebaut, damit genug Zeit zum Hochlade
 5. **Ton** in `sfx.py`, alles selbst erzeugt. Die Stimme soll mindestens 6 dB über dem Hintergrund liegen.
 6. **Prüfen:** `node render.js stills 0 3 6 ...` und die Bilder wirklich ansehen, erst dann `node render.js full`. Teilbereiche: `node render.js full 120 240`. `build.sh` zeigt den Export mit ffmpeg.
 7. **Text** in `titel-und-beschreibung.txt`: Titel, Beschreibung, Quellen, 3 Hashtags und immer der Satz „Die Stimme ist KI-generiert, die Animation wurde mit KI erstellt.“ (die Lizenz der Stimme verlangt das).
+8. **Einplanen bei Buffer:** erst mit `list_posts` prüfen, dass für den Tag noch nichts geplant ist. Dann `upload_asset` mit genauer Dateigröße, die Datei mit einem `curl -X PUT` hochladen und `create_post` für 14:00 Uhr deutscher Zeit: `automatic`, `customScheduled`, Typ `short`, Kategorie `27`, `public`, `madeForKids: false`, `isAiGenerated: true`. Danach mit `get_post` prüfen, ob Uhrzeit und Titel stimmen.
 
 ## Regeln
 
