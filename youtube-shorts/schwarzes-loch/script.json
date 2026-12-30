@@ -1,0 +1,11 @@
+[
+ {"id":"a1","say":"Du fällst in ein schwarzes Loch.","show":"Du fällst in ein schwarzes Loch.","gap":0.15},
+ {"id":"a2","say":"Und das Gruselige: Du merkst nicht, wann es zu spät ist.","show":"Und das Gruselige: Du merkst nicht, wann es zu spät ist.","gap":0.35},
+ {"id":"b1","say":"Dieses hier ist so schwer wie vier Millionen Sonnen.","show":"Dieses hier ist so schwer wie 4 Millionen Sonnen.","gap":0.3},
+ {"id":"c1","say":"Wer dir von außen zuschaut, sieht dich immer langsamer werden. Du wirst rot. Und dann bleibst du einfach stehen.","show":"Wer dir von außen zuschaut, sieht dich immer langsamer werden. Du wirst rot. Und dann bleibst du einfach stehen.","gap":0.35},
+ {"id":"d1","say":"Aber du selbst fällst weiter.","show":"Aber du selbst fällst weiter.","gap":0.2},
+ {"id":"d2","say":"Genau jetzt hast du die Grenze überquert. Du hast nichts gespürt.","show":"Genau jetzt hast du die Grenze überquert. Du hast nichts gespürt.","gap":0.3},
+ {"id":"e1","say":"Ab hier kommt nicht mal Licht zurück. Dir bleibt höchstens noch eine gute Minute.","show":"Ab hier kommt nicht mal Licht zurück. Dir bleibt höchstens noch eine gute Minute.","gap":0.35},
+ {"id":"f1","say":"Ganz am Ende wirst du langgezogen wie eine Spaghetti.","show":"Ganz am Ende wirst du langgezogen wie eine Spaghetti.","gap":0.5},
+ {"id":"g1","say":"Und was ist in der Mitte? Das weiß niemand. Wer es wissen will, muss selbst rein.","show":"Und was ist in der Mitte? Das weiß niemand. Wer es wissen will, muss selbst rein.","gap":0.25}
+]
