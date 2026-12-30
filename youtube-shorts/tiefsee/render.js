@@ -1,0 +1,8 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),{spawn}=require('child_process');
+const D=__dirname,args=process.argv.slice(2),FPS=30;
+(async()=>{const srv=http.createServer((q,r)=>{const f=path.join(D,path.basename(q.url==='/'?'index.html':q.url));if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':f.endsWith('.html')?'text/html':f.endsWith('.js')?'text/javascript':'application/octet-stream'});r.end(fs.readFileSync(f))}).listen(0);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const open=async()=>{const p=await b.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:'+srv.address().port+'/');await p.evaluate(()=>init());return p};
+const shot=async(p,t,q)=>Buffer.from((await p.evaluate(([t,q])=>{frame(t);return document.getElementById('c').toDataURL('image/jpeg',q)},[t,q])).split(',')[1],'base64');
+if(args[0]==='stills'){const p=await open();for(const t of args.slice(1)){const s=Date.now();fs.writeFileSync(`${D}/st_${t}.jpg`,await shot(p,+t,.9));console.log(t,Date.now()-s,'ms')}}
+else{const dur=JSON.parse(fs.readFileSync(D+'/timeline.json')).dur,N=Math.round(dur*FPS),K=4;fs.mkdirSync(D+'/fr',{recursive:true});let nx=+(args[1]||0),dn=0;const EN=Math.min(N,+(args[2]||N));const run=async()=>{const p=await open();while(nx<EN){const i=nx++;fs.writeFileSync(`${D}/fr/${String(i).padStart(5,'0')}.jpg`,await shot(p,i/FPS,.96));if(++dn%100===0)console.log(dn,'/',N)}};await Promise.all(Array.from({length:K},run))}
+await b.close();srv.close()})().catch(e=>{console.error(e);process.exit(1)});

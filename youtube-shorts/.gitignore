@@ -1,0 +1,7 @@
+fr/
+tts_*/
+align_*.json
+timeline.json
+*.wav
+*.mp4
+st_*.jpg

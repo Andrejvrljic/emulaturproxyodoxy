@@ -1,0 +1,12 @@
+[
+ {"id":"s1","say":"Wir sinken jetzt elf Kilometer tief. Und der letzte Fakt ist der verrückteste.","show":"Wir sinken jetzt elf Kilometer tief. Und der letzte Fakt ist der verrückteste.","gap":0.35},
+ {"id":"s2a","say":"Ab tausend Metern ist es stockdunkel.","show":"Ab 1.000 Metern ist es stockdunkel.","gap":0.45},
+ {"id":"s2b","say":"Trotzdem leuchtet es überall.","show":"Trotzdem leuchtet es überall.","gap":0.25},
+ {"id":"s2c","say":"Rund drei von vier Tieren, die Forscher vor Kalifornien gefilmt haben, können selbst Licht machen.","show":"Rund drei von vier Tieren, die Forscher vor Kalifornien gefilmt haben, können selbst Licht machen.","gap":0.55},
+ {"id":"s3a","say":"Noch tiefer schießt vierhundert Grad heißes Wasser aus dem Boden.","show":"Noch tiefer schießt 400 Grad heißes Wasser aus dem Boden.","gap":0.3},
+ {"id":"s3b","say":"Und es kocht nicht. Der Druck ist einfach zu hoch.","show":"Und es kocht nicht. Der Druck ist einfach zu hoch.","gap":0.7},
+ {"id":"s4a","say":"Ganz unten: der Tiefseeboden.","show":"Ganz unten: der Tiefseeboden.","gap":0.3},
+ {"id":"s4b","say":"Davon haben Menschen bisher höchstens null_Komma_null_null_eins Prozent gesehen.","show":"Davon haben Menschen bisher höchstens 0,001 Prozent gesehen.","gap":0.35},
+ {"id":"s4c","say":"Das ist ungefähr so groß wie Mallorca.","show":"Das ist ungefähr so groß wie Mallorca.","gap":0.5},
+ {"id":"s5","say":"Und der ganze Rest? Den hat noch nie jemand gesehen.","show":"Und der ganze Rest? Den hat noch nie jemand gesehen.","gap":1.6}
+]
