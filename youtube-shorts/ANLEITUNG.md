@@ -16,6 +16,8 @@ Die Zuschauer des Kanals sind eher jung. Am besten liefen bisher Weltraum, Gefah
 
 ## Themenplan (Datum = Veröffentlichung um 14 Uhr)
 
+**Alle Themen bis 20.01. sind gebaut.** Quellcode in `kit/videos/`, Texte in `kit/UPLOAD-LISTE.md`. Nicht noch einmal bauen, nur noch einplanen.
+
 | Datum | Thema |
 |---|---|
 | 31.12. | Plötzlich ist der Mond weg |
