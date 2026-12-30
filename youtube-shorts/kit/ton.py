@@ -1,9 +1,12 @@
 # ton.py <arbeitsordner>: Musikbett + Geraeusche aus ton.json. Zeit: "a" Satzanfang, "a>" Satzende, "a/wort" Wort, "end", dazu +0.3/-0.2
 import json,sys,re,wave,numpy as np
-H=sys.argv[1];SR=48000;J=json.load(open(H+'/timeline.json'));C=json.load(open(H+'/ton.json'));DUR=J['dur'];N=int(DUR*SR)+1;R=np.random.default_rng(5);Sg=J['seg']
+H=sys.argv[1];SR=48000;J=json.load(open(H+'/timeline.json'));C=json.load(open(H+'/ton.json'));DUR=J['dur'];N=int(DUR*SR)+1;R=np.random.default_rng(5);Sg=J['seg'];Z=Sg['z'][0]-.15 if 'z' in Sg else DUR
+if 'z' in Sg:
+    C['pad'].append(['z-0.15','F']);C['pad'].append(['z/zu','G']);C['pad'].append(['z/Hilf','C'])
+    C['fx']+=[['whoosh','z-0.35',dict(d=.5,g=.28)],['boom','z/500-0.05',dict(g=.35,d=1)],['bell','z/500',dict(f=1046,g=.09)],['bell','z/500+0.12',dict(f=1318,g=.08)],['tick','z/abonniere',dict(f=1800,g=.25)],['bell','z/abonniere+0.05',dict(f=1568,g=.1)]]
 def tm(s):
     if isinstance(s,(int,float)):return float(s)
-    m=re.fullmatch(r'(end|[a-z])(>|/[^+-]+)?([+-][\d.]+)?',s);b=DUR if m[1]=='end' else Sg[m[1]][1 if m[2]=='>' else 0]
+    m=re.fullmatch(r'(end|[a-z])(>|/[^+-]+)?([+-][\d.]+)?',s);b=Z if m[1]=='end' else Sg[m[1]][1 if m[2]=='>' else 0]
     if m[2] and m[2][0]=='/':b=next(w['s'] for w in J['words'] if w['seg']==m[1] and w['w'].lower().startswith(m[2][1:].lower()))
     return b+float(m[3] or 0)
 def ss(a,b,x):v=np.clip((x-a)/(b-a),0,1);return v*v*(3-2*v)
