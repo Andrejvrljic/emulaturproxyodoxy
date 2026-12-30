@@ -16,7 +16,7 @@ Die Zuschauer des Kanals sind eher jung. Am besten liefen bisher Weltraum, Gefah
 
 ## Themenplan (Datum = Veröffentlichung um 14 Uhr)
 
-**Alle Themen bis 20.01. sind gebaut.** Quellcode in `kit/videos/`, Texte in `kit/UPLOAD-LISTE.md`. Nicht noch einmal bauen, nur noch einplanen.
+**Alle Themen bis 20.01. sind gebaut.** Quellcode in `kit/videos/`, Texte in `kit/UPLOAD-LISTE.md`. Seit 30.12.2026 sind alle direkt in YouTube Studio auf 14:00 Uhr eingeplant (31.12. bis 20.01.). Nicht noch einmal bauen oder hochladen.
 
 | Datum | Thema |
 |---|---|
