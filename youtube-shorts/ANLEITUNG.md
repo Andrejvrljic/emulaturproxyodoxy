@@ -78,10 +78,10 @@ Texte stehen in `kit/texte2.py`, Kennung `TTMMa` = 09:00, `TTMMb` = 18:00. Zusä
 
 Die Stimme spricht „st/sp“ in zusammengesetzten Wörtern manchmal als „s-t“ und manche Vokale zu kurz („Delfin“). `kit/aussprache.py` enthält die Schreibweisen dagegen und die Messung, `kit/besser.py <alt> <neu> ids…` prüft jeden Satz und spricht nur schlechte Sätze neu.
 
-## TikTok-Fassung
+## Bitte in der Mitte und TikTok-Fassung
 
-Auf TikTok sagt der Schluss: "Wir versuchen, die 100 Follower zu knacken. Also folg mir!" Alles andere ist gleich wie auf YouTube.
+Nach etwa einem Viertel fragt jedes Video kurz und passend zum Thema nach einem Abo (YouTube) oder Follow (TikTok). Am Ende steht bei YouTube das Ziel 500 Abonnenten, bei TikTok 100 Follower.
 
-1. Den neuen Satz einmal sprechen und als `z.wav` speichern, dazu `z.wav.json` mit den Woertern und Zeiten.
-2. `python tiktok.py <alter ordner> <neuer ordner> z.wav <ids>` tauscht nur diesen Satz und setzt `tt` in `timeline.json`.
-3. `FULL=1 ./bild.sh <neuer ordner> <ids>` rechnet das Video. Mit `tt` zeichnet `lib.js` "100 FOLLOWER" und "Folgen", ohne `tt` bleibt die YouTube-Fassung.
+1. `python mitte.py sprich yt|tt <tonordner> [ids]` spricht die Saetze aus der Liste `M` und nimmt den deutlichsten Versuch.
+2. `python mitte.py bau yt|tt <tonordner> <neuer ordner> <z.wav> <alte ordner mit Komma> [ids]` baut sie als Abschnitt `m` ein. Bei `tt` kommt auch der neue Schlusssatz aus `z.wav` (mit `z.wav.json`) hinein.
+3. `FULL=1 ./bild.sh <neuer ordner> <ids>` rechnet das Video. `bitte()` und `outro()` in `lib.js` zeichnen die Knoepfe; `tt` in `timeline.json` schaltet auf TikTok um.

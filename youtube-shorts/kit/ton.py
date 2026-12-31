@@ -1,6 +1,7 @@
 # ton.py <arbeitsordner>: Musikbett + Geraeusche aus ton.json. Zeit: "a" Satzanfang, "a>" Satzende, "a/wort" Wort, "end", dazu +0.3/-0.2
 import json,sys,re,wave,numpy as np
 H=sys.argv[1];SR=48000;J=json.load(open(H+'/timeline.json'));C=json.load(open(H+'/ton.json'));DUR=J['dur'];N=int(DUR*SR)+1;R=np.random.default_rng(5);Sg=J['seg'];Z=Sg['z'][0]-.15 if 'z' in Sg else DUR
+if 'm' in Sg:C['fx']+=[['whoosh','m-0.2',dict(d=.35,g=.2)],['tick',Sg['m'][0]+(.45 if J.get('tt') else .7),dict(f=1800,g=.25)],['bell',Sg['m'][0]+(.5 if J.get('tt') else .75),dict(f=1568,g=.1)]]
 if 'z' in Sg:
     ZH,ZN,ZA=('Also','100','folg') if J.get('tt') else ('Hilf','500','abonniere')
     C['pad'].append(['z-0.15','F']);C['pad'].append(['z/zu','G']);C['pad'].append([f'z/{ZH}','C'])
