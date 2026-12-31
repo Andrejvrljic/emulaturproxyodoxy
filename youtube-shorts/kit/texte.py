@@ -43,6 +43,10 @@ v('2001','Das ist das letzte Licht im Universum ✨','So könnte das Universum e
 ('a','Das ist das letzte Licht im Universum.',.35),('b','Heute leuchten noch unzählige Sterne. Aber irgendwann entstehen keine neuen mehr.',.35),('c','In etwa 100 Billionen Jahren geht der letzte aus.',.4),('d','Dann gibt es nur noch schwarze Löcher. Und auch die verschwinden, ganz langsam.',.35),('e','Das dauert unvorstellbar lange. Eine Eins mit hundert Nullen. In Jahren.',.35),('f','Am Ende verschwindet das letzte mit einem Blitz. Danach bleibt es dunkel.',.45),('g','Du lebst also genau in der Zeit, in der alles leuchtet. Schau noch mal hin:',.25))
 SAY={'VY':'Vau-Ypsilon','Canis':'Kanis','T-Rex.':'Tie-Rex.','T-Rex':'Tie-Rex','NASA':'Nasa','1995':'neunzehnhundertfünfundneunzig','1958.':'neunzehnhundertachtundfünfzig.','2007':'zweitausendsieben'}
 
+from texte2 import dazu
+dazu(v)
+SAY.update({'1977,':'neunzehnhundertsiebenundsiebzig,','1964':'neunzehnhundertvierundsechzig','1945':'neunzehnhundertfünfundvierzig','1883':'achtzehnhundertdreiundachtzig','1986':'neunzehnhundertsechsundachtzig','2013,':'zweitausenddreizehn,','Point':'Peunt','Voyager':'Woyedscher','Beteigeuze.':'Beteigeuze.'})
+
 # Schluss jedes Videos: klarer Aufruf (z), danach der Satz, der wieder in den Anfang fuehrt (y)
 import re
 ZIEL='Wir versuchen, die 500 Abonnenten zu erreichen. Hilf mit und abonniere!'
