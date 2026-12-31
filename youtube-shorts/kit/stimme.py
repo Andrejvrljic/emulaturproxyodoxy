@@ -17,7 +17,7 @@ def trim(a):
     e=np.convolve(np.abs(a),np.ones(480)/480,'same');i=np.where(e>.006)[0];return a[max(0,i[0]-600):i[-1]+1800]
 def wt(w):
     return max(1,len(re.findall(r'[aeiouäöüy]+',w.lower())))+.12*len(re.sub(r'\W','',w))+(1.4 if w[-1] in '.?:!' else .7 if w[-1]==',' else 0)
-for k in IDS:
+for k in (IDS if __name__=="__main__" else []):
     d=f'{OUT}/{k}';os.makedirs(d,exist_ok=True);t=.06;out=[np.zeros(int(.06*SR),np.float32)];words=[];S={};bad=0;np.random.seed(7)
     for sid,tx,gap in V[k]['s']:
         dw=tx.split();sw=[say(w) for w in dw]
