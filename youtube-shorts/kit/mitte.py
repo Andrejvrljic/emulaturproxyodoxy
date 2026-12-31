@@ -13,7 +13,10 @@ M={'0101a':('b','denn gleich wird es richtig weit!'),'0101':('b','denn gleich wi
 '1301a':('b','bevor es die Ameisen tun!'),'1301':('c','aber fall nicht rein!'),'1301b':('b','und dann falten wir weiter!'),'1401a':('b','denn jetzt wird es noch verrückter!'),'1401':('b','aber leise, er schläft!'),'1401b':('b','und halt dir die Ohren zu!'),
 '1501a':('b','dann verrate ich dir, warum!'),'1501':('b','denn jetzt wird es getestet!'),'1501b':('b','bevor du auch verschwindest!'),'1601a':('b','dann erkläre ich dir die Ecken!'),'1601':('b','und mach dich bereit!'),'1601b':('b','aber geh nicht näher ran!'),
 '1701a':('b','wenn du Honig magst!'),'1701':('b','solange du noch drin steckst!'),'1701b':('b','denn jetzt wird es verrückt!'),'1801a':('c','solange du noch zwei Hände hast!'),'1801':('b','denn jetzt kommt der Riese!'),'1801b':('b','solange er noch Ringe hat!'),
-'1901a':('b','solange du noch wach bist!'),'1901':('c','denn gleich donnert es!'),'1901b':('b','dann bist du nicht so allein!'),'2001a':('b','aber leise, er schläft!'),'2001':('b','solange noch Licht brennt!'),'2001b':('a','und dann rate mal!')}
+'1901a':('b','solange du noch wach bist!'),'1901':('c','denn gleich donnert es!'),'1901b':('b','dann bist du nicht so allein!'),'2001a':('b','aber leise, er schläft!'),'2001':('b','solange noch Licht brennt!'),'2001b':('a','und dann rate mal!'),
+'0101m':('b','denn gleich wirst du ganz lang!'),'0201m':('b','denn gleich wird es richtig tief!'),'0301m':('b','aber setz keine Maske auf!'),'0401m':('b','bevor sie weg ist!'),'0501m':('b','du kleine Lampe!'),'0601m':('b','denn gleich glitzert es!'),'0701m':('b','bevor der Hai Hunger bekommt!'),
+'0801m':('b','aber hinterlass keine Spuren!'),'0901m':('b','denn jetzt kommt der Gewinner!'),'1001m':('b','sonst riecht das dein Hund!'),'1101m':('b','dann zeige ich dir, was passiert!'),'1201m':('b','solange sie noch fliegt!'),'1301m':('b','und dann heben wir ab!'),'1401m':('b','er freut sich darüber!'),
+'1501m':('b','es dauert nur vier Sekunden!'),'1601m':('b','aber vergiss es nicht!'),'1701m':('b','und iss ruhig weiter!'),'1801m':('b','bevor wir ihn verwischen!'),'1901m':('b','bevor es regnet!'),'2001m':('b','denn gleich wird es noch verrückter!')}
 satz=lambda k,p:f'{A[p]}, {M[k][1]}'
 def lies(f):
     with wave.open(f) as w:return np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(np.float32)/32767

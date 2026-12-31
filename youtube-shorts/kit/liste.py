@@ -13,7 +13,7 @@ def name(k):
     d,z=wann(k);return f'{d}-{z[:2]}.mp4'
 # Kennung -> (Datum, Uhrzeit): TTMM = 14:00, TTMMa = 09:00, TTMMb = 18:00
 def wann(k):
-    return ('2026-' if k[2:4]=='12' else '2027-')+k[2:4]+'-'+k[:2],{'':'14:00','a':'09:00','b':'18:00'}[k[4:]]
+    return ('2026-' if k[2:4]=='12' else '2027-')+k[2:4]+'-'+k[:2],{'':'14:00','a':'09:00','b':'18:00','m':'12:00'}[k[4:]]
 def eintrag(d,z,datei,v):
     assert len(v['titel'])<=70,(datei,len(v['titel']))
     t,m,j=d[8:],d[5:7],d[:4]
@@ -27,6 +27,10 @@ if __name__=='__main__':
     json.dump([dict(id=k,datum=wann(k)[0],zeit=wann(k)[1],datei=name(k),titel=V[k]['titel'],besch=besch(V[k])) for k in N],open('upload2.json','w'),ensure_ascii=False,indent=1)
     for k in A:o+=eintrag(*wann(k),wann(k)[0]+'.mp4',V[k])
     open('UPLOAD-LISTE.md','w').write('\n'.join(o))
+    M=sorted((k for k in V if k[4:]=='m'),key=wann);json.dump([dict(id=k,datum=wann(k)[0],zeit=wann(k)[1],datei=name(k),titel=V[k]['titel'],besch=besch(V[k])) for k in M],open('upload3.json','w'),ensure_ascii=False,indent=1)
+    q=['# Upload-Liste 3: jeden Tag 12 Uhr','']
+    for k in M:q+=eintrag(*wann(k),name(k),V[k])
+    open('UPLOAD-LISTE-3.md','w').write('\n'.join(q))
     p=['# Upload-Liste 2: jeden Tag 9 Uhr und 18 Uhr','','Stand 31.12.2026: alle 41 Videos sind in YouTube Studio **eingeplant**. Nicht noch einmal hochladen. „Nicht speziell für Kinder“, Kategorie Bildung, KI-Kennzeichnung „Ja“, Uhrzeit ist deutsche Zeit.','']
     for k in N:p+=eintrag(*wann(k),name(k),V[k])
     open('UPLOAD-LISTE-2.md','w').write('\n'.join(p))

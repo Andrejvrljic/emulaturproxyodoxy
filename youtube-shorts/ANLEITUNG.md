@@ -74,6 +74,10 @@ Läuft eine Art von Video deutlich besser als die anderen, darf ein späteres Th
 
 Texte stehen in `kit/texte2.py`, Kennung `TTMMa` = 09:00, `TTMMb` = 18:00. Zusätzliche Figuren und Bilder: `kit/props.js`. Liste zum Hochladen: `kit/UPLOAD-LISTE-2.md` und `kit/upload2.json` (erzeugt mit `python3 liste.py`). Stand 31.12.2026: alle eingeplant, nicht noch einmal hochladen.
 
+## Dritte Reihe (12 Uhr)
+
+Texte in `kit/texte3.py`, Kennung `TTMMm` = 12:00 (01.01.–20.01.2027). Liste zum Hochladen: `kit/UPLOAD-LISTE-3.md` und `kit/upload3.json` (ebenfalls aus `python3 liste.py`). Jedes Video gibt es in zwei Fassungen: YouTube (500 Abonnenten) und TikTok (100 Follower).
+
 ## Aussprache
 
 Die Stimme spricht „st/sp“ in zusammengesetzten Wörtern manchmal als „s-t“ und manche Vokale zu kurz („Delfin“). `kit/aussprache.py` enthält die Schreibweisen dagegen und die Messung, `kit/besser.py <alt> <neu> ids…` prüft jeden Satz und spricht nur schlechte Sätze neu.
