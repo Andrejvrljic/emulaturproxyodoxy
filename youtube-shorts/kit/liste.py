@@ -27,7 +27,7 @@ if __name__=='__main__':
     json.dump([dict(id=k,datum=wann(k)[0],zeit=wann(k)[1],datei=name(k),titel=V[k]['titel'],besch=besch(V[k])) for k in N],open('upload2.json','w'),ensure_ascii=False,indent=1)
     for k in A:o+=eintrag(*wann(k),wann(k)[0]+'.mp4',V[k])
     open('UPLOAD-LISTE.md','w').write('\n'.join(o))
-    p=['# Upload-Liste 2: jeden Tag 9 Uhr und 18 Uhr','','Stand: Videos sind fertig, aber **noch nicht hochgeladen**. „Nicht speziell für Kinder“, Kategorie Bildung, KI-Kennzeichnung „Ja“, Uhrzeit ist deutsche Zeit.','']
+    p=['# Upload-Liste 2: jeden Tag 9 Uhr und 18 Uhr','','Stand 31.12.2026: alle 41 Videos sind in YouTube Studio **eingeplant**. Nicht noch einmal hochladen. „Nicht speziell für Kinder“, Kategorie Bildung, KI-Kennzeichnung „Ja“, Uhrzeit ist deutsche Zeit.','']
     for k in N:p+=eintrag(*wann(k),name(k),V[k])
     open('UPLOAD-LISTE-2.md','w').write('\n'.join(p))
     print(len(A),'alte,',len(N),'neue')

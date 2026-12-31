@@ -1,6 +1,6 @@
 # Upload-Liste 2: jeden Tag 9 Uhr und 18 Uhr
 
-Stand: Videos sind fertig, aber **noch nicht hochgeladen**. „Nicht speziell für Kinder“, Kategorie Bildung, KI-Kennzeichnung „Ja“, Uhrzeit ist deutsche Zeit.
+Stand 31.12.2026: alle 41 Videos sind in YouTube Studio **eingeplant**. Nicht noch einmal hochladen. „Nicht speziell für Kinder“, Kategorie Bildung, KI-Kennzeichnung „Ja“, Uhrzeit ist deutsche Zeit.
 
 ## 31.12.2026, 18:00 Uhr
 

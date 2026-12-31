@@ -72,4 +72,4 @@ Läuft eine Art von Video deutlich besser als die anderen, darf ein späteres Th
 
 ## Zweite Reihe (9 Uhr und 18 Uhr)
 
-Texte stehen in `kit/texte2.py`, Kennung `TTMMa` = 09:00, `TTMMb` = 18:00. Zusätzliche Figuren und Bilder: `kit/props.js`. Liste zum Hochladen: `kit/UPLOAD-LISTE-2.md` und `kit/upload2.json` (erzeugt mit `python3 liste.py`). Hochladen erst, wenn der Nutzer es ausdrücklich sagt.
+Texte stehen in `kit/texte2.py`, Kennung `TTMMa` = 09:00, `TTMMb` = 18:00. Zusätzliche Figuren und Bilder: `kit/props.js`. Liste zum Hochladen: `kit/UPLOAD-LISTE-2.md` und `kit/upload2.json` (erzeugt mit `python3 liste.py`). Stand 31.12.2026: alle eingeplant, nicht noch einmal hochladen.
