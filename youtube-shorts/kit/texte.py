@@ -45,7 +45,7 @@ SAY={'VY':'Vau-Ypsilon','Canis':'Kanis','T-Rex.':'Tie-Rex.','T-Rex':'Tie-Rex','N
 
 from texte2 import dazu
 dazu(v)
-SAY.update({'1977,':'neunzehnhundertsiebenundsiebzig,','1964':'neunzehnhundertvierundsechzig','1945':'neunzehnhundertfünfundvierzig','1883':'achtzehnhundertdreiundachtzig','1986':'neunzehnhundertsechsundachtzig','2013,':'zweitausenddreizehn,','Point':'Peunt','Voyager':'Woyedscher','Beteigeuze.':'Beteigeuze.'})
+SAY.update({'Sydney.':'Sidni.','1977,':'neunzehnhundertsiebenundsiebzig,','1964':'neunzehnhundertvierundsechzig','1945':'neunzehnhundertfünfundvierzig','1883':'achtzehnhundertdreiundachtzig','1986':'neunzehnhundertsechsundachtzig','2013,':'zweitausenddreizehn,','Point':'Peunt','Voyager':'Woyedscher','Beteigeuze.':'Beteigeuze.'})
 
 # Schluss jedes Videos: klarer Aufruf (z), danach der Satz, der wieder in den Anfang fuehrt (y)
 import re

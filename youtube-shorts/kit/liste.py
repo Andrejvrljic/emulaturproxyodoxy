@@ -20,7 +20,7 @@ def eintrag(d,z,datei,v):
     return [f'## {t}.{m}.{j}, {z} Uhr','',f'Datei: `{datei}`','','Titel:','```',v['titel'],'```','Beschreibung:','```',besch(v),'```','']
 if __name__=='__main__':
     import json
-    A=[k for k in V if k!='outro' and len(k)==4];N=sorted((k for k in V if len(k)==5 and k!='outro'),key=wann)
+    A=[k for k in V if k!='outro' and len(k)==4];N=sorted((k for k in V if len(k)==5 and k[4:] in 'ab'),key=wann)
     # erste Reihe (14 Uhr, schon eingeplant) und zweite Reihe (9 und 18 Uhr) bleiben getrennt, damit nichts doppelt hochgeladen wird
     D=[('2026-12-31',MOND)]+[(wann(k)[0],V[k]) for k in A]
     json.dump([dict(datum=d,titel=v['titel'],besch=besch(v)) for d,v in D],open('upload.json','w'),ensure_ascii=False,indent=1)
