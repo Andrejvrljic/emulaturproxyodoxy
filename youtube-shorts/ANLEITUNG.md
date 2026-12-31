@@ -77,3 +77,11 @@ Texte stehen in `kit/texte2.py`, Kennung `TTMMa` = 09:00, `TTMMb` = 18:00. Zusä
 ## Aussprache
 
 Die Stimme spricht „st/sp“ in zusammengesetzten Wörtern manchmal als „s-t“ und manche Vokale zu kurz („Delfin“). `kit/aussprache.py` enthält die Schreibweisen dagegen und die Messung, `kit/besser.py <alt> <neu> ids…` prüft jeden Satz und spricht nur schlechte Sätze neu.
+
+## TikTok-Fassung
+
+Auf TikTok sagt der Schluss: "Wir versuchen, die 100 Follower zu knacken. Also folg mir!" Alles andere ist gleich wie auf YouTube.
+
+1. Den neuen Satz einmal sprechen und als `z.wav` speichern, dazu `z.wav.json` mit den Woertern und Zeiten.
+2. `python tiktok.py <alter ordner> <neuer ordner> z.wav <ids>` tauscht nur diesen Satz und setzt `tt` in `timeline.json`.
+3. `FULL=1 ./bild.sh <neuer ordner> <ids>` rechnet das Video. Mit `tt` zeichnet `lib.js` "100 FOLLOWER" und "Folgen", ohne `tt` bleibt die YouTube-Fassung.
