@@ -10,7 +10,17 @@ Auf welchen Planeten würdest du am liebsten fallen? Schreib es in die Kommentar
 
 Unser Ziel: 500 Abonnenten. Hilf mit und abonniere!
 
-KAPITEL
+0:00 Los geht's
+0:23 Merkur
+1:11 Venus
+1:58 Erde
+2:19 Mars
+2:53 Jupiter
+3:34 Saturn
+4:10 Uranus
+4:47 Neptun
+5:16 Pluto
+5:46 Die Rangliste
 
 Hinweis: Bilder und Stimme sind mit KI und am Computer gemacht. Die Fakten sind geprüft. Die Rangliste ist grob geschätzt, mit Raumanzug und Luft für 8 Stunden.
 
