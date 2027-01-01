@@ -128,3 +128,9 @@ Die Stimme ist KI-generiert, die Animation wurde mit KI erstellt.
 
 #Mythos #Wissen #Shorts
 ```
+
+## Stand 01.01.2027, 16:25
+
+- YouTube: alle 84 Videos geplant, nichts doppelt. Die sechs bisherigen 12-Uhr-Videos (0301m 0401m 0601m 0701m 0801m 0901m) liegen jetzt auf dem 21. bis 26.01., 12 Uhr.
+- Langes Video `lang1`: geplant für So, 03.01.2027, 16 Uhr.
+- TikTok: neu geplant bis 14.01., 9 Uhr (Grenze: 50 geplante Videos). Der Rest folgt automatisch, sobald Plätze frei werden.
