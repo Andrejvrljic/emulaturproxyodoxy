@@ -13,6 +13,8 @@ Die Zuschauer des Kanals sind eher jung. Am besten liefen bisher Weltraum, Gefah
 - **Eine Frage bleibt offen** bis kurz vor Ende, danach geht es nahtlos in den Anfang über.
 - **Titel:** höchstens 60 Zeichen, eine Situation und eine offene Frage, ein Emoji. Er darf nur versprechen, was das Video zeigt.
 - **Keine Videos über Technik und Sonden.** „Dieses Ding ist weiter weg als alles andere“ (Voyager, 01.01.2027) hatte nach einer Stunde nur 3 Aufrufe. Lieber Tiere, der eigene Körper und „Du fällst …“.
+- **Am besten: „Was passiert, wenn …?“** Beobachtung vom 01.01.2027: Videos, die mit einer solchen Frage oder Situation anfangen, liefen besser als „Das hier ist …“. „Du springst in ein Loch durch die ganze Erde“ hatte nach gut 20 Minuten 229 Aufrufe. Neue Videos bevorzugt so beginnen, auch im Titel.
+- **Kein Thema doppelt**, auch nicht mit anderem Text: vorher die Titel auf dem Kanal ansehen.
 - **Nicht eklig, nicht zum Nachmachen.** Kein Blut, keine gefährlichen Mutproben.
 
 ## Themenplan (Datum = Veröffentlichung um 14 Uhr)
@@ -78,6 +80,10 @@ Texte stehen in `kit/texte2.py`, Kennung `TTMMa` = 09:00, `TTMMb` = 18:00. Zusä
 ## Dritte Reihe (12 Uhr)
 
 Texte in `kit/texte3.py`, Kennung `TTMMm` = 12:00 (01.01.–20.01.2027). Liste zum Hochladen: `kit/UPLOAD-LISTE-3.md` und `kit/upload3.json` (ebenfalls aus `python3 liste.py`). Jedes Video gibt es in zwei Fassungen: YouTube (500 Abonnenten) und TikTok (100 Follower).
+
+## Vierte Reihe („Was passiert, wenn …“)
+
+Texte in `kit/texte3.py` (`wenn`), Kennung `TTMMw`, Liste `kit/UPLOAD-LISTE-4.md` und `kit/upload4.json`. Sechs Videos, gedacht für 12 Uhr anstelle der Videos mit gleichem Datum aus der dritten Reihe. Die ersetzten Videos können nach dem 20.01. laufen.
 
 ## Aussprache
 
