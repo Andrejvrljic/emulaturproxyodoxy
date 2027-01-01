@@ -12,6 +12,7 @@ Die Zuschauer des Kanals sind eher jung. Am besten liefen bisher Weltraum, Gefah
 - **Es steigert sich.** Alle 3 bis 4 Sekunden ein neues Bild, das Krasseste kommt zum Schluss. Eine Uhr, ein Tiefenmesser oder ein Zähler hält die Spannung.
 - **Eine Frage bleibt offen** bis kurz vor Ende, danach geht es nahtlos in den Anfang über.
 - **Titel:** höchstens 60 Zeichen, eine Situation und eine offene Frage, ein Emoji. Er darf nur versprechen, was das Video zeigt.
+- **Keine Videos über Technik und Sonden.** „Dieses Ding ist weiter weg als alles andere“ (Voyager, 01.01.2027) hatte nach einer Stunde nur 3 Aufrufe. Lieber Tiere, der eigene Körper und „Du fällst …“.
 - **Nicht eklig, nicht zum Nachmachen.** Kein Blut, keine gefährlichen Mutproben.
 
 ## Themenplan (Datum = Veröffentlichung um 14 Uhr)
