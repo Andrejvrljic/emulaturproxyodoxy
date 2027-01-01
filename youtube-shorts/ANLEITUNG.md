@@ -96,3 +96,12 @@ Nach etwa einem Viertel fragt jedes Video kurz und passend zum Thema nach einem 
 1. `python mitte.py sprich yt|tt <tonordner> [ids]` spricht die Saetze aus der Liste `M` und nimmt den deutlichsten Versuch.
 2. `python mitte.py bau yt|tt <tonordner> <neuer ordner> <z.wav> <alte ordner mit Komma> [ids]` baut sie als Abschnitt `m` ein. Bei `tt` kommt auch der neue Schlusssatz aus `z.wav` (mit `z.wav.json`) hinein.
 3. `FULL=1 ./bild.sh <neuer ordner> <ids>` rechnet das Video. `bitte()` und `outro()` in `lib.js` zeichnen die Knoepfe; `tt` in `timeline.json` schaltet auf TikTok um.
+
+## Langes Video (quer, 1920×1080)
+
+Liegt in `kit/lang1/` ("Was passiert, wenn du auf jeden Planeten fällst?"), ein Kapitel = ein Arbeitsordner L00 bis L10.
+
+1. Text: `lang1/text.py`. Stimme: `LANGTEXT=lang1 python stimme.py <l1> L00 …`, danach `LANGTEXT=lang1 python besser.py <l1> <l2> L00 …`.
+2. Bilder: `lang1/L00.js` bis `L10.js`, Helfer in `lang1/quer.js`. Probe: `lang1/lang.sh <l2>,<l1> <ordner> L03`. Fertig: `FULL=1 CRF=20 lang1/lang.sh …`.
+3. Ton je Kapitel: `lang1/ton_lang.py`. Zusammensetzen: `python lang1/fertig.py <ordner> <ausgabe.mp4>` (gibt auch die Kapitelzeiten aus).
+4. Titel, Beschreibung und Einstellungen: `lang1/UPLOAD.md`, Vorschaubild `lang1/vorschau1.jpg` (gezeichnet von `TH.js`).

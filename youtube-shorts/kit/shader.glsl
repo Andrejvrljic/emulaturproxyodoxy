@@ -1,5 +1,5 @@
 precision highp float;
-uniform vec2 R;uniform float T,bg,hor,cam,dirt,st;uniform vec3 c1,c2,c3;uniform vec4 p,s0,a0,s1,a1;uniform vec3 t0,t1;uniform sampler2D land;
+uniform vec2 R,W;uniform float T,bg,hor,cam,dirt,st;uniform vec3 c1,c2,c3;uniform vec4 p,s0,a0,s1,a1;uniform vec3 t0,t1;uniform sampler2D land;
 float h1(vec2 q){q=fract(q*vec2(123.34,456.21));q+=dot(q,q+45.32);return fract(q.x*q.y);}
 float vn(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 q){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*vn(q);q=mat2(1.6,1.2,-1.2,1.6)*q+3.7;a*=.5;}return s;}
@@ -30,12 +30,12 @@ void ball(inout vec3 col,vec2 P,vec4 s,vec4 a,vec3 tc){if(s.z<=0.)return;vec2 q=
  }else{ // 7 neutronenstern
   float f=fbm(u*9.+T*.3);b=mix(vec3(.35,.6,1.),vec3(1.),f*.8+.35*n.z)*(.7+.6*n.z);}
  col=mix(col,b,aa);}
-void main(){vec2 P=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)*1080./R.x;vec2 u=P/1080.;vec3 col=vec3(0.);
+void main(){vec2 P=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)*W.x/R.x;vec2 u=P/1080.;vec3 col=vec3(0.);
  if(bg<.5)col=stars(u*.9+vec2(cam,st)+2.)*p.x;
  else if(bg<1.5){ // himmel+boden: p=wolken,wind,wolkenhelle,sterne
   if(P.y<hor){float v=clamp(P.y/max(hor,1.),0.,1.);col=mix(c1,c2,pow(v,1.6));if(p.w>0.)col+=stars(u*.9+vec2(cam*.2,0.)+2.)*p.w*(1.-v*.7);
-   float z=1./(hor-P.y+70.);vec2 q=vec2((P.x-540.)*z*1.6+cam*.3,z*620.);float f=fbm(q*1.5+vec2(T*p.y,T*p.y*.25)+fbm(q*2.5)*.7);f=smoothstep(.62-.42*p.x,.95-.3*p.x,f);float f3=fbm(q*4.+vec2(T*p.y*1.4,0.));col=mix(col,mix(c2*.55,mix(vec3(1.),c2*1.5,.45),f3*.6+.2)*p.z,f*clamp(1.6-z*18.,.15,1.)*step(.001,p.x));}
-  else{float z=1./(P.y-hor+26.);vec2 q=vec2((P.x-540.)*z*2.2+cam,z*480.+st);
+   float z=1./(hor-P.y+70.);vec2 q=vec2((P.x-W.x*.5)*z*1.6+cam*.3,z*620.);float f=fbm(q*1.5+vec2(T*p.y,T*p.y*.25)+fbm(q*2.5)*.7);f=smoothstep(.62-.42*p.x,.95-.3*p.x,f);float f3=fbm(q*4.+vec2(T*p.y*1.4,0.));col=mix(col,mix(c2*.55,mix(vec3(1.),c2*1.5,.45),f3*.6+.2)*p.z,f*clamp(1.6-z*18.,.15,1.)*step(.001,p.x));}
+  else{float z=1./(P.y-hor+26.);vec2 q=vec2((P.x-W.x*.5)*z*2.2+cam,z*480.+st);
    if(dirt>.5&&dirt<1.5){float w=fbm(q*vec2(2.4,7.)+vec2(T*.35,T*.6)),w2=fbm(q*vec2(6.,17.)-vec2(T*.5,0.));float s=w*.6+w2*.4;col=mix(c3*.45,mix(c3,c2,.45),smoothstep(.3,.75,s));col+=c2*pow(smoothstep(.55,.8,s),3.)*.7;}
    else{float f=fbm(q*2.2),g=fbm(q*9.);col=c3*(.45+.65*f+.45*g);if(dirt>1.5){float cr=abs(fbm(q*1.3+3.)-.5);col=mix(vec3(1.,.42,.05)*1.5,col,smoothstep(.0,.035,cr));}}
    col=mix(col,c2*.8,exp(-(P.y-hor)*.011)*.75);}
@@ -46,8 +46,8 @@ void main(){vec2 P=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)*1080./R.x;vec2 u=P/10
  }else if(bg<3.5){ // tunnel, blick nach unten p=weg,streckung,mitte.xy
   vec2 q=(P-vec2(p.z,p.w))/1080.;float r=length(q)+.0008,a=atan(q.y,q.x);float z=.30/r+p.x;vec2 w=vec2(cos(a),sin(a));float f=fbm(w*2.6+vec2(z*p.y,z*p.y*.6)),g=fbm(w*7.+vec2(z*p.y*2.6,-z*p.y));float rib=smoothstep(.42,.5,abs(fract(z*.5+f*.25)-.5));float s=f*.8+g*.5;col=mix(c1*.22,c1*1.25,smoothstep(.25,.95,s));col*=1.-.45*rib;col=mix(col,c3*1.7,smoothstep(.62,.88,g*.7+f*.45)*st);col*=smoothstep(.02,.45,r);col+=c2*exp(-r*mix(16.,5.,dirt))*1.3;
  }else if(bg<4.5){ // wolkensturz p=weg,dichte,licht,wirbel
-  col=c3;for(int k=0;k<6;k++){float f=fract(float(k)/6.+p.x);float z=mix(7.,.25,f);vec2 q=(P-vec2(540.,900.))/1080.*z;float a=p.w*(1.-f);q=mat2(cos(a),sin(a),-sin(a),cos(a))*q;float n=fbm(q*1.3+float(k)*7.3+floor(float(k)/6.+p.x)*3.1);n=smoothstep(.62-p.y*.25,.95-p.y*.2,n);vec3 c=mix(c2,c1,fbm(q*2.5+float(k)*3.));col=mix(col,c,n*smoothstep(0.,.25,f)*smoothstep(1.,.75,f)*.8);}col*=p.z;
+  col=c3;for(int k=0;k<6;k++){float f=fract(float(k)/6.+p.x);float z=mix(7.,.25,f);vec2 q=(P-vec2(W.x*.5,W.x<W.y?900.:470.))/1080.*z;float a=p.w*(1.-f);q=mat2(cos(a),sin(a),-sin(a),cos(a))*q;float n=fbm(q*1.3+float(k)*7.3+floor(float(k)/6.+p.x)*3.1);n=smoothstep(.62-p.y*.25,.95-p.y*.2,n);vec3 c=mix(c2,c1,fbm(q*2.5+float(k)*3.));col=mix(col,c,n*smoothstep(0.,.25,f)*smoothstep(1.,.75,f)*.8);}col*=p.z;
  }else{ // glut p=dichte
   vec2 q=u*3.+vec2(cam,0.);float f=fbm(q+vec2(T*.05,T*.12)+fbm(q*1.8-T*.08)*1.6),g=fbm(q*4.+f*3.);col=mix(c1,c2,smoothstep(.35,.75,f));col=mix(col,c3,smoothstep(.55,.9,f*.6+g*.5));}
  ball(col,P,s1,a1,t1);ball(col,P,s0,a0,t0);
- float vg=length((u/vec2(1.,1.7778)-.5)*vec2(.9,1.));col*=1.-.42*smoothstep(.38,.85,vg);col=col/(1.+.28*max(max(col.r,col.g),col.b));col=pow(max(col,0.),vec3(.84));col+=(h1(P+fract(T)*91.)-.5)*.012;gl_FragColor=vec4(col,1.);}
+ float vg=length((u/(W/1080.)-.5)*vec2(.9,1.));col*=1.-.42*smoothstep(.38,.85,vg);col=col/(1.+.28*max(max(col.r,col.g),col.b));col=pow(max(col,0.),vec3(.84));col+=(h1(P+fract(T)*91.)-.5)*.012;gl_FragColor=vec4(col,1.);}

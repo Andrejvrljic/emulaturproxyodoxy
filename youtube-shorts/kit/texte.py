@@ -57,3 +57,8 @@ for _v in V.values():
     _v['s'][-1]=(_i,_m[1] if _m else re.sub(':$','.',_t),.35);_v['s'].append(('z',ZIEL,.3))
     if _m:_v['s'].append(('y',_m[2],.2))
 V['outro']=dict(titel='Outro',besch='',tags='',quellen=[],s=[('z',ZIEL,.35)])
+# Langes Video statt Shorts: LANGTEXT=lang1 python3 stimme.py <ordner> L00 L01 ...
+import os
+if os.environ.get('LANGTEXT'):
+    import importlib;V.clear();V.update(importlib.import_module(os.environ['LANGTEXT']+'.text').K)
+    SAY.update({'Uranus.':'Uhranus.','Uranus':'Uhranus','Selfie.':'Sell-fi.','1995':'neunzehnhundertfünfundneunzig','2006':'zweitausendsechs'})
