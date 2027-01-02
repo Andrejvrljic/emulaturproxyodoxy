@@ -46,7 +46,7 @@ SAY={'VY':'Vau-Ypsilon','Canis':'Kanis','T-Rex.':'Tie-Rex.','T-Rex':'Tie-Rex','N
 from texte2 import dazu
 dazu(v)
 import texte3;texte3.dazu(v);texte3.wenn(v)
-SAY.update({'Sydney.':'Sidni.','1977,':'neunzehnhundertsiebenundsiebzig,','1964':'neunzehnhundertvierundsechzig','1945':'neunzehnhundertfünfundvierzig','1883':'achtzehnhundertdreiundachtzig','1986':'neunzehnhundertsechsundachtzig','2021':'zweitausendeinundzwanzig','1959':'neunzehnhundertneunundfünfzig','2013,':'zweitausenddreizehn,','Point':'Peunt','Voyager':'Woyedscher','Beteigeuze.':'Beteigeuze.'})
+SAY.update({'Sydney.':'Sidni.','1977,':'neunzehnhundertsiebenundsiebzig,','1964':'neunzehnhundertvierundsechzig','1945':'neunzehnhundertfünfundvierzig','1883':'achtzehnhundertdreiundachtzig','1986':'neunzehnhundertsechsundachtzig','2021':'zweitausendeinundzwanzig','1959':'neunzehnhundertneunundfünfzig','17-mal':'siebzehnmal','2013,':'zweitausenddreizehn,','Point':'Peunt','Voyager':'Woyedscher','Beteigeuze.':'Beteigeuze.'})
 
 # Schluss jedes Videos: klarer Aufruf (z), danach der Satz, der wieder in den Anfang fuehrt (y)
 import re

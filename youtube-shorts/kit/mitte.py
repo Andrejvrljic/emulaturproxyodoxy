@@ -17,7 +17,8 @@ M={'0101a':('b','denn gleich wird es richtig weit!'),'0101':('b','denn gleich wi
 '0101m':('b','denn gleich wirst du ganz lang!'),'0201m':('b','denn gleich wird es richtig tief!'),'0301m':('b','aber setz keine Maske auf!'),'0401m':('b','bevor sie weg ist!'),'0501m':('b','du kleine Lampe!'),'0601m':('b','denn gleich glitzert es!'),'0701m':('b','bevor der Hai Hunger bekommt!'),
 '0801m':('b','aber hinterlass keine Spuren!'),'0901m':('b','denn jetzt kommt der Gewinner!'),'1001m':('b','sonst riecht das dein Hund!'),'1101m':('b','dann zeige ich dir, was passiert!'),'1201m':('b','solange sie noch fliegt!'),'1301m':('b','und dann heben wir ab!'),'1401m':('b','er freut sich darüber!'),
 '1501m':('b','es dauert nur vier Sekunden!'),'1601m':('b','aber vergiss es nicht!'),'1701m':('b','und iss ruhig weiter!'),'1801m':('b','bevor wir ihn verwischen!'),'1901m':('b','bevor es regnet!'),'2001m':('b','denn gleich wird es noch verrückter!'),
-'0301w':('b','bevor er das Maul zumacht!'),'0401w':('b','solange du noch fällst!'),'0601w':('b','bevor der Blitz kommt!'),'0701w':('b','bevor du zu schwer wirst!'),'0801w':('b','bevor er unten ist!'),'0901w':('b','dann verrate ich dir die Wahrheit!')}
+'0301w':('b','bevor er das Maul zumacht!'),'0401w':('b','solange du noch fällst!'),'0601w':('b','bevor der Blitz kommt!'),'0701w':('b','bevor du zu schwer wirst!'),'0801w':('b','bevor er unten ist!'),'0901w':('b','dann verrate ich dir die Wahrheit!'),
+'1001w':('b','bevor es hier stinkt!'),'1101w':('b','bevor er dich packt!'),'1201w':('b','bevor du kleben bleibst!'),'1301w':('b','solange du noch da bist!'),'1401w':('b','sonst ist der Tag schon vorbei!'),'1501w':('b','bevor die Tränen kommen!')}
 satz=lambda k,p:f'{A[p]}, {M[k][1]}'
 def lies(f):
     with wave.open(f) as w:return np.frombuffer(w.readframes(w.getnframes()),'<i2').astype(np.float32)/32767
