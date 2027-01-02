@@ -1,4 +1,4 @@
-# neu5.py: Upload-Angaben fuer die zweite Reihe "Was passiert, wenn ..." (1001w bis 1501w). Noch nicht eingeplant.
+# neu5.py: Upload-Angaben fuer die zweite Reihe "Was passiert, wenn ..." (1001w bis 1501w). Eingeplant, siehe UPLOAD-LISTE-5.md.
 import json
 from texte import V
 from liste import besch,wann,name
